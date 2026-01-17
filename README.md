@@ -9,6 +9,7 @@ It focuses on **classes, method names, and parameters** (not a full playable gam
 donkey-pong/
   README.md
   src/
+    GameController.java
     gameobject/
       GameObject.java
       Character.java
@@ -23,20 +24,34 @@ donkey-pong/
 
 ## Packages / Modules
 
-The code is organized into two packages:
+The code is organized into two packages plus a main controller class:
+
+### `gameobject` Package
+
+Contains all game object classes:
 
 - **Core base types**
   - `GameObject`: common fields + behaviors shared by all game objects
-  - `Character`: shared character logic for playable/enemy characters
+  - `Character`: abstract base class with shared character logic for playable/enemy characters
 - **Characters**
-  - `Mario`: player character
-  - `Gorilla`: enemy that throws casks
+  - `Mario`: player character with jumping, movement, and item collection capabilities
+  - `Gorilla`: enemy character that throws casks
 - **Hazards / projectiles**
-  - `Cask`: barrel/cask thrown by the Gorilla
+  - `Cask`: barrel/cask thrown by the Gorilla with rolling and falling mechanics
+- **Environment objects**
+  - `Ladder`: climbable objects that connect platforms
+
+### `map` Package
+
+Contains level/map-related classes:
+
 - **Level / environment**
-  - `Map`: contains platforms and ladders; boundary checks
-  - `Platform`: surfaces to stand on
-  - `Ladder`: climbable objects
+  - `Map`: manages the game level with platforms, ladders, and boundary checks
+  - `Platform`: solid surfaces that characters and objects can stand on
+
+### Main Controller
+
+- `GameController`: entry point with `main` method that demonstrates all classes and their significant methods
 
 ## OOP Requirements Demonstrated (Where to Look)
 
@@ -58,22 +73,24 @@ The code is organized into two packages:
   - `Gorilla.throwCask()`, `Gorilla.throwCask(int throwSpeed)`, `Gorilla.throwCask(int numberOfCasks, int throwSpeed)`
   - `Map.isWithinBounds(int x, int y)` and `Map.isWithinBounds(GameObject gameObject)`
 
-## How to Compile and Run (Command Line)
+## How to Compile and Run
 
 ### Requirements
 
 - **Java JDK 8+** installed
 - `javac` and `java` available in your PATH
 
-### Verify Compilation
+### Compile and Run Using GameController Main Method
+
+The project includes a `GameController` class with a `main` method that demonstrates all classes and their significant methods.
 
 **Method 1: Using IDE (Recommended)**
 - Open the project in your IDE (IntelliJ IDEA, Eclipse, VS Code with Java extensions)
-- The IDE will automatically detect and report compilation errors
-- Look for red underlines or error markers in the editor
-- Check the "Problems" or "Errors" panel
+- Navigate to `src/GameController.java`
+- Right-click on the file and select "Run" or click the green play button next to the `main` method
+- The IDE will automatically compile and run the program
 
-**Method 2: Using Command Line Compiler**
+**Method 2: Using Command Line**
 
 From the repository root:
 
@@ -82,37 +99,10 @@ From the repository root:
 mkdir out -Force
 
 # Compile all Java files (preserving package structure)
-javac -d out src\gameObject\*.java src\map\*.java
+javac -d out src\gameobject\*.java src\map\*.java src\GameController.java
+
+# Run the GameController main method
+java -cp out GameController
 ```
 
-If compilation succeeds, you'll see no output and `.class` files will be created in the `out/` directory.
-
-**Method 3: Check for Linter Errors**
-- Most IDEs have built-in linters that check for compilation errors
-- Look for error indicators in your IDE's error panel
-- All files should show no compilation errors
-
-### Current Status
-
-✅ **All files have proper package declarations**
-- `gameObject` package: GameObject, Character, Mario, Gorilla, Cask, Ladder
-- `map` package: Map, Platform
-
-✅ **All imports are correct**
-- Cross-package imports use fully qualified names (e.g., `import gameObject.GameObject;`)
-
-✅ **No linter/compilation errors detected**
-
-### Run (Optional)
-
-This repo does not include a full `main` game loop yet. If you want to quickly verify compilation and basic object creation, add a small driver class like `Main.java` with a `public static void main(String[] args)` and then run:
-
-```powershell
-java -cp out Main
-```
-
-## Notes on Naming Conventions
-
-- **Classes** use **PascalCase** (e.g., `GameObject`, `Mario`)
-- **Methods/fields** use **camelCase** (e.g., `performAction`, `throwInterval`)
-- **Getters/Setters** follow Java conventions (e.g., `getX()`, `setX(int x)`, `isVisible()`)
+If compilation succeeds, `.class` files will be created in the `out/` directory, and running the program will execute the game simulation from the `GameController.main()` method.
