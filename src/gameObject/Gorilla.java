@@ -1,4 +1,4 @@
-package gameObject;
+package gameobject;
 /**
  * Represents the Gorilla (Donkey Kong) enemy in Donkey Pong.
  * Extends Character and implements Gorilla-specific behaviors.
@@ -65,6 +65,7 @@ public class Gorilla extends Character {
     @Override
     public void performAction() {
         throwCask();
+        System.out.println("Gorilla performed action (throw cask)!");
     }
     
     /**
@@ -73,6 +74,7 @@ public class Gorilla extends Character {
     public void throwCask() {
         isThrowing = true;
         // Logic to create and throw a cask
+        System.out.println("Gorilla threw a cask!");
     }
     
     /**
@@ -83,6 +85,7 @@ public class Gorilla extends Character {
     public void throwCask(int throwSpeed) {
         isThrowing = true;
         // Logic to create and throw a cask with specific speed
+        System.out.println("Gorilla threw a cask with speed " + throwSpeed + "!");
     }
     
     /**
@@ -94,6 +97,7 @@ public class Gorilla extends Character {
     public void throwCask(int numberOfCasks, int throwSpeed) {
         isThrowing = true;
         // Logic to create and throw multiple casks
+        System.out.println("Gorilla threw " + numberOfCasks + " casks with speed " + throwSpeed + "!");
     }
     
     /**

@@ -1,5 +1,5 @@
 package map;
-import gameObject.GameObject;
+import gameobject.GameObject;
 
 /**
  * Represents a platform in the Donkey Pong game map.

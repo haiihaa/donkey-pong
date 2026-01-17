@@ -1,4 +1,4 @@
-package gameObject;
+package gameobject;
 /**
  * Abstract base class for game characters (Mario, Gorilla).
  * Extends GameObject and adds character-specific properties.
@@ -64,6 +64,7 @@ public abstract class Character extends GameObject {
                 setX(getX() + speed);
                 break;
         }
+        System.out.println(getClass().getSimpleName() + " moved " + direction + "!");
     }
     
     /**
@@ -75,6 +76,7 @@ public abstract class Character extends GameObject {
     public void move(int deltaX, int deltaY) {
         setX(getX() + deltaX);
         setY(getY() + deltaY);
+        System.out.println(getClass().getSimpleName() + " moved by (" + deltaX + ", " + deltaY + ")!");
     }
     
     /**

@@ -1,4 +1,4 @@
-package gameObject;
+package gameobject;
 /**
  * Represents a Cask (barrel) thrown by the Gorilla in Donkey Pong.
  * Extends GameObject and implements cask-specific behaviors.
@@ -96,6 +96,7 @@ public class Cask extends GameObject {
         this.isRolling = true;
         this.isFalling = false;
         this.velocityY = 0;
+        System.out.println("cask started rolling!");
     }
     
     /**
@@ -108,6 +109,7 @@ public class Cask extends GameObject {
         this.isFalling = false;
         this.velocityX = speed;
         this.velocityY = 0;
+        System.out.println("cask started rolling with speed " + speed + "!");
     }
     
     /**
@@ -117,6 +119,7 @@ public class Cask extends GameObject {
         this.isFalling = true;
         this.isRolling = false;
         this.velocityY = 5; // Initial fall velocity
+        System.out.println("cask started falling!");
     }
     
     /**
@@ -128,6 +131,7 @@ public class Cask extends GameObject {
         this.isFalling = true;
         this.isRolling = false;
         this.velocityY = initialVelocity;
+        System.out.println("cask started falling with initial velocity " + initialVelocity + "!");
     }
     
     /**
@@ -135,6 +139,7 @@ public class Cask extends GameObject {
      */
     public void reverseDirection() {
         this.velocityX = -this.velocityX;
+        System.out.println("cask reversed direction!");
     }
     
     /**
@@ -143,7 +148,13 @@ public class Cask extends GameObject {
      * @return true if cask hits Mario, false otherwise
      */
     public boolean hitsMario(Mario mario) {
-        return checkCollision(mario);
+        boolean isHit = checkCollision(mario);
+        if (isHit) {
+            System.out.println("cask hits Mario!");
+            return true;
+        }
+        System.out.println("cask does not hit Mario!");
+        return false;
     }
     
     // Getters and Setters

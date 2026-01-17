@@ -9,7 +9,7 @@ It focuses on **classes, method names, and parameters** (not a full playable gam
 donkey-pong/
   README.md
   src/
-    gameObject/
+    gameobject/
       GameObject.java
       Character.java
       Mario.java

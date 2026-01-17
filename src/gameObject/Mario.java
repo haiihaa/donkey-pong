@@ -1,4 +1,4 @@
-package gameObject;
+package gameobject;
 /**
  * Represents Mario, the main character in Donkey Pong.
  * Extends Character and implements Mario-specific behaviors.
@@ -65,6 +65,7 @@ public class Mario extends Character {
     @Override
     public void performAction() {
         jump();
+        System.out.println("Mario performed action (jump)!");
     }
     
     /**
@@ -74,6 +75,7 @@ public class Mario extends Character {
         if (!isJumping) {
             isJumping = true;
         }
+        System.out.println("Mario jumped!");
     }
     
     /**
@@ -86,6 +88,7 @@ public class Mario extends Character {
             isJumping = true;
             setY(getY() - jumpHeight);
         }
+        System.out.println("Mario jumped with height " + jumpHeight + "!");
     }
     
     /**

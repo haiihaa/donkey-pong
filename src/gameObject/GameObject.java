@@ -1,4 +1,4 @@
-package gameObject;
+package gameobject;
 /**
  * Base class for all game objects in Donkey Pong.
  * Provides common properties and methods for all game entities.

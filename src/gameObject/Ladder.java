@@ -1,4 +1,4 @@
-package gameObject;
+package gameobject;
 /**
  * Represents a ladder in the Donkey Pong game map.
  * Extends GameObject to represent ladders that Mario can climb.
@@ -44,5 +44,6 @@ public class Ladder extends GameObject {
     
     public void setClimbable(boolean climbable) {
         isClimbable = climbable;
+        System.out.println("set ladder climbable-ability: " + isClimbable);
     }
 }

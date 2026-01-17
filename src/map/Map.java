@@ -1,9 +1,9 @@
 package map;
 
-import gameObject.Cask;
-import gameObject.GameObject;
-import gameObject.Ladder;
-import gameObject.Mario;
+import gameobject.Cask;
+import gameobject.GameObject;
+import gameobject.Ladder;
+import gameobject.Mario;
 
 /**
  * Represents the game map/level in Donkey Pong.
@@ -66,6 +66,7 @@ public class Map {
         // Initialize platforms and ladders
         createDefaultPlatforms();
         createDefaultLadders();
+        System.out.println("Map initialized!");
     }
     
     /**
@@ -86,6 +87,7 @@ public class Map {
         for (int i = 0; i < ladders.length; i++) {
             ladders[i] = new Ladder(100 + i * 150, height - (i + 1) * 80, 20, 80);
         }
+        System.out.println("Default platforms created!");
     }
     
     /**
@@ -95,7 +97,13 @@ public class Map {
      * @return true if position is within bounds, false otherwise
      */
     public boolean isWithinBounds(int x, int y) {
-        return x >= 0 && x <= width && y >= 0 && y <= height;
+        boolean isWithinBounds = x >= 0 && x <= width && y >= 0 && y <= height;
+        if (isWithinBounds) {
+            System.out.println("Position is within bounds!");
+        } else {
+            System.out.println("Position is not within bounds!");
+        }
+        return isWithinBounds;
     }
     
     /**
@@ -105,10 +113,16 @@ public class Map {
      * @return true if object is within bounds, false otherwise
      */
     public boolean isWithinBounds(GameObject gameObject) {
-        return gameObject.getX() >= 0 && 
+        boolean isWithinBounds = gameObject.getX() >= 0 && 
                gameObject.getX() + gameObject.getWidth() <= width &&
                gameObject.getY() >= 0 && 
                gameObject.getY() + gameObject.getHeight() <= height;
+        if (isWithinBounds) {
+            System.out.println("Object is within bounds!");
+        } else {
+            System.out.println("Object is not within bounds!");
+        }
+        return isWithinBounds;
     }
     
     /**
@@ -118,8 +132,10 @@ public class Map {
      */
     public Platform getPlatform(int index) {
         if (index >= 0 && index < platforms.length) {
+            System.out.println("Platform found at index " + index + "!");
             return platforms[index];
         }
+        System.out.println("No platform found at index " + index + "!");
         return null;
     }
     
@@ -130,8 +146,10 @@ public class Map {
      */
     public Ladder getLadder(int index) {
         if (index >= 0 && index < ladders.length) {
+            System.out.println("Ladder found at index " + index + "!");
             return ladders[index];
         }
+        System.out.println("No ladder found at index " + index + "!");
         return null;
     }
     
@@ -143,9 +161,11 @@ public class Map {
     public boolean canClimbAt(Mario mario) {
         for (Ladder ladder : ladders) {
             if (ladder != null && ladder.isAtPosition(mario.getX(), mario.getY())) {
+                System.out.println("Mario can climb at position (" + mario.getX() + ", " + mario.getY() + ")!");
                 return true;
             }
         }
+        System.out.println("Mario cannot climb at position (" + mario.getX() + ", " + mario.getY() + ")!");
         return false;
     }
     
@@ -157,9 +177,11 @@ public class Map {
     public boolean isOnPlatform(Cask cask) {
         for (Platform platform : platforms) {
             if (platform != null && platform.isOnPlatform(cask)) {
+                System.out.println("Cask is on platform!");
                 return true;
             }
         }
+        System.out.println("Cask is not on any platform!");
         return false;
     }
     
