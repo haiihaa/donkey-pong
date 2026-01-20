@@ -33,8 +33,11 @@ public class Ladder extends GameObject {
      * @return true if the position is at the ladder, false otherwise
      */
     public boolean isAtPosition(int x, int y) {
-        return x >= this.getX() && x <= this.getX() + this.getWidth() &&
+        boolean isAtPosition = x >= this.getX() && x <= this.getX() + this.getWidth() &&
                y >= this.getY() && y <= this.getY() + this.getHeight();
+
+        System.out.println("isAtPosition: " + isAtPosition);
+        return isAtPosition;
     }
     
     // Getters and Setters

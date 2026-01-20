@@ -97,6 +97,7 @@ public class Mario extends Character {
      */
     public void collectItem(int points) {
         this.score += points;
+        System.out.println("Current score: " + this.score);
     }
     
     /**
@@ -105,8 +106,10 @@ public class Mario extends Character {
      * @param points The base points to add
      * @param multiplier The multiplier for the points
      */
-    public void collectItem(int points, double multiplier) {
+    public void collectItem(int points, double multiplier)
+    {
         this.score += (int)(points * multiplier);
+        System.out.println("Current score: " + this.score);
     }
     
     /**
@@ -117,6 +120,8 @@ public class Mario extends Character {
         if (this.lives <= 0) {
             setHealth(0);
         }
+
+        System.out.println("Lose life, current lives: " + this.lives);
     }
     
     /**

@@ -37,9 +37,12 @@ public class Platform extends GameObject {
      * @return true if the object is on the platform, false otherwise
      */
     public boolean isOnPlatform(GameObject gameObject) {
-        return gameObject.getY() + gameObject.getHeight() == this.getY() &&
-               gameObject.getX() + gameObject.getWidth() > this.getX() &&
-               gameObject.getX() < this.getX() + this.getWidth();
+        boolean isOnPlatform = gameObject.getY() + gameObject.getHeight() == this.getY() &&
+                gameObject.getX() + gameObject.getWidth() > this.getX() &&
+                gameObject.getX() < this.getX() + this.getWidth();
+
+        System.out.println("isOnPlatform: " + isOnPlatform);
+        return isOnPlatform;
     }
     
     // Getters and Setters

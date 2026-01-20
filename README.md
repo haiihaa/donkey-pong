@@ -1,7 +1,6 @@
-# Donkey Pong (Object Model)
+# Donkey Pong
 
-This repository defines an **object-oriented class structure** for a Donkey Pong game (similar to the in-class example, but more detailed).  
-It focuses on **classes, method names, and parameters** (not a full playable game).
+This repository simulates Donkey Pong game.
 
 ## Project Structure
 
